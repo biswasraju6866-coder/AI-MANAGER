@@ -1,0 +1,113 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Hind Siliguri', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-display: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    background-color: #07080C;
+    color: #F1F3F9;
+    font-family: var(--font-sans);
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes orbBreathe {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 0.94;
+  }
+  50% {
+    transform: scale(1.045) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+@keyframes orbListen {
+  0%, 100% {
+    transform: scale(1.03);
+    filter: brightness(1.08);
+  }
+  50% {
+    transform: scale(1.11);
+    filter: brightness(1.22);
+  }
+}
+
+@keyframes orbSpeak {
+  0%, 100% {
+    transform: scale(1.02);
+    filter: brightness(1.06);
+  }
+  35% {
+    transform: scale(1.09);
+    filter: brightness(1.18);
+  }
+  70% {
+    transform: scale(1.04);
+    filter: brightness(1.1);
+  }
+}
+
+.orb-idle {
+  animation: orbBreathe 6.5s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.orb-listening {
+  animation: orbListen 1.3s ease-in-out infinite;
+}
+
+.orb-thinking {
+  animation: orbListen 2.2s ease-in-out infinite;
+}
+
+.orb-speaking {
+  animation: orbSpeak 1.1s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb-idle,
+  .orb-listening,
+  .orb-thinking,
+  .orb-speaking {
+    animation: none;
+  }
+}
+
+/* Subtle dark scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
+}

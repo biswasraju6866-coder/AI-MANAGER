@@ -1,0 +1,6 @@
+{
+  "name": "D:\\AI Agent Manager",
+  "description": "Conversational and voice-powered AI Manager to organize, run, edit, and control all AI agents in your desktop D:\\AI folder.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
